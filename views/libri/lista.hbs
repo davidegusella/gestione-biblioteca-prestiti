@@ -1,0 +1,60 @@
+<!-- Pagina di visualizzazione del catalogo dei libri all'interno
+     della biblioteca -->
+<h1>Catalogo libri</h1>
+
+<form class="card filters" method="get" action="/libri">
+  <label>
+    Titolo
+    <input type="text" name="titolo" value="{{filtri.titolo}}" />
+  </label>
+
+  <label>
+    Autore
+    <input type="text" name="autore" value="{{filtri.autore}}" />
+  </label>
+
+  <label>
+    Genere
+    <select name="genere">
+      <option value="">Tutti</option>
+      {{#each generi}}
+        <option value="{{genere}}" {{#if (eq ../filtri.genere genere)}}selected{{/if}}>{{genere}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  <label>
+    Disponibilita
+    <select name="disponibilita">
+      <option value="">Tutte</option>
+      <option value="disponibile" {{#if (eq filtri.disponibilita "disponibile")}}selected{{/if}}>Disponibile</option>
+      <option value="non_disponibile" {{#if (eq filtri.disponibilita "non_disponibile")}}selected{{/if}}>Non disponibile</option>
+    </select>
+  </label>
+
+  <label>
+    Anno
+    <input type="number" name="annoPubblicazione" min="1000" value="{{filtri.annoPubblicazione}}" />
+  </label>
+
+  <div class="actions">
+    <button class="button" type="submit">Filtra</button>
+    <a href="/libri">Pulisci filtri</a>
+  </div>
+</form>
+
+{{#if libri}}
+  <ul class="grid">
+    {{#each libri}}
+      <li class="card">
+        <h3>{{titolo}}</h3>
+        <p class="info-secondarie">{{autore}} — {{genere}} — {{annoPubblicazione}}</p>
+        <p>{{descrizione}}</p>
+        <p>Copie totali: <strong>{{copieTotali}}</strong> — Disponibili: <strong>{{copieDisponibili}}</strong></p>
+        <a class="button" href="/libri/{{id}}">Dettagli &gt;</a>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p>Nessun libro trovato con i filtri selezionati.</p>
+{{/if}}

@@ -1,0 +1,47 @@
+<!-- Pagina per aggiungere copie di libri -->
+<h1>Copie di {{libro.titolo}}</h1>
+<p class="info-secondarie">{{libro.autore}} — {{libro.genere}}</p>
+
+<section class="card">
+  <h2>Aggiungi copie</h2>
+  <form class="row" method="post" action="/bibliotecario/libri/{{libro.id}}/copie">
+    <label>
+      Numero copie
+      <input type="number" name="numeroCopie" min="1" value="1" required />
+    </label>
+    <button class="button" type="submit">Aggiungi</button>
+    <a class="button secondary" href="/bibliotecario/libri">Annulla</a>
+  </form>
+</section>
+
+<!-- controllo se ci sono copie, se ci sono le scorro tutte -->
+{{#if copie}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Codice inventario</th>
+        <th>Stato</th>
+        <th>Data creazione</th>
+        <th>Azione</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each copie}}
+        <tr>
+          <td>{{codiceInventario}}</td>
+          <td><span class="stato stato-{{stato}}">{{stato}}</span></td>
+          <td>{{formattaData dataCreazione}}</td>
+          <td>
+            {{#if (eq stato "disponibile")}}
+              <form method="post" action="/bibliotecario/copie/{{id}}/rimuovi" class="inline-form no-margin js-confirm" data-confirm="Vuoi rimuovere questa copia?">
+                <button class="link-button danger" type="submit">Rimuovi Copia</button>
+              </form>
+            {{/if}}
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Nessuna copia presente.</p>
+{{/if}}

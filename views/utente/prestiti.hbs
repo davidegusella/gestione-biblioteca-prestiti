@@ -1,0 +1,51 @@
+<!-- Pagina per visualizzare i propri prestiti -->
+<h1>I miei prestiti</h1>
+
+<div class="actions">
+  <a class="button" href="/utente/prestiti/esporta">Esporta storico CSV</a>
+</div>
+
+{{#if prestiti}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Libro</th>
+        <th>Copia</th>
+        <th>Data Inizio</th>
+        <th>Data Scadenza</th>
+        <th>Data Restituzione</th>
+        <th>Stato</th>
+        <th>Azione</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each prestiti}}
+        <tr>
+          <td><a href="/libri/{{libroId}}">{{titolo}}</a><br /><span class="info-secondarie">{{autore}}</span></td>
+          <td>{{codiceInventario}}</td>
+          <td>{{formattaData dataInizio}}</td>
+          <td>{{formattaData dataScadenza}}</td>
+          <td>{{formattaData dataRestituzione}}</td>
+          <td><span class="stato stato-{{stato}}">{{stato}}</span></td>
+          <td>
+
+            <!-- Se lo stato del libro è su attivo/scaduto mostro il tasto per restituirlo -->
+            {{#if (eq stato "attivo")}}
+              <form method="post" action="/prestiti/{{id}}/restituisci" class="inline-form no-margin">
+                <button class="button" type="submit">Restituisci</button>
+              </form>
+            {{/if}}
+
+            {{#if (eq stato "scaduto")}}
+              <form method="post" action="/prestiti/{{id}}/restituisci" class="inline-form no-margin">
+                <button class="button" type="submit">Restituisci</button>
+              </form>
+            {{/if}}
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Non hai ancora prestiti.</p>
+{{/if}}

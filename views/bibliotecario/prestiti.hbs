@@ -1,0 +1,80 @@
+<!-- Pagina per visualizzare tutti i prestiti di tutti i libri -->
+<h1>Tutti i prestiti</h1>
+
+<!-- Form per filtrare la visualizzazione dei prestiti.
+     Filtro per Utente, Libro e Stato -->
+<form class="card filters" method="get" action="/bibliotecario/prestiti">
+  <label>
+    Utente
+    <select name="utenteId">
+      <option value="">Tutti</option>
+      {{#each utenti}}
+        <option value="{{id}}" {{#if (eq ../filtri.utenteId id)}}selected{{/if}}>{{nome}} — {{email}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  <label>
+    Libro
+    <select name="libroId">
+      <option value="">Tutti</option>
+      {{#each libri}}
+        <option value="{{id}}" {{#if (eq ../filtri.libroId id)}}selected{{/if}}>{{titolo}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  <label>
+    Stato
+    <select name="stato">
+      <option value="">Tutti</option>
+      <option value="attivo" {{#if (eq filtri.stato "attivo")}}selected{{/if}}>attivo</option>
+      <option value="restituito" {{#if (eq filtri.stato "restituito")}}selected{{/if}}>restituito</option>
+      <option value="scaduto" {{#if (eq filtri.stato "scaduto")}}selected{{/if}}>scaduto</option>
+    </select>
+  </label>
+
+  <div class="actions">
+    <button class="button" type="submit">Filtra</button>
+    <a href="/bibliotecario/prestiti">Pulisci</a>
+  </div>
+</form>
+
+<!-- Export dei prestiti in csv -->
+<div class="actions">
+  <a class="button" href="/bibliotecario/prestiti/esporta">Esporta tutto CSV</a>
+  <a href="/bibliotecario/prestiti/esporta?utenteId={{filtri.utenteId}}&libroId={{filtri.libroId}}&stato={{filtri.stato}}">Esporta con filtri correnti</a>
+</div>
+
+{{#if prestiti}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Utente</th>
+        <th>Libro</th>
+        <th>Copia</th>
+        <th>Data Inizio</th>
+        <th>Data Scadenza</th>
+        <th>Data Restituzione</th>
+        <th>Stato</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- ciclo per mostrare tutti i prestiti -->
+      {{#each prestiti}}
+        <tr>
+          <td>{{nomeUtente}}<br /><span class="info-secondarie">{{emailUtente}}</span></td>
+          <td>{{titolo}}<br /><span class="info-secondarie">{{autore}}</span></td>
+          <td>{{codiceInventario}}</td>
+          <td>{{formattaData dataInizio}}</td>
+          <td>{{formattaData dataScadenza}}</td>
+          <td>{{formattaData dataRestituzione}}</td>
+          <td><span class="stato stato-{{stato}}">{{stato}}</span></td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Nessun prestito trovato.</p>
+{{/if}}

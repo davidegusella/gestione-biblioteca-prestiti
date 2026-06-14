@@ -1,0 +1,39 @@
+<!-- Pagina per visualizzare le proprie prenotazioni -->
+<h1>Le mie prenotazioni</h1>
+
+{{#if prenotazioni}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Libro</th>
+        <th>Posizione in coda</th>
+        <th>Data Prenotazione</th>
+        <th>Data Prestito</th>
+        <th>Data Annullamento Prenotazione</th>
+        <th>Stato</th>
+        <th>Azione</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each prenotazioni}}
+        <tr>
+          <td><a href="/libri/{{libroId}}">{{titolo}}</a><br /><span class="info-secondarie">{{autore}}</span></td>
+          <td>{{#if (eq stato "in_attesa")}}{{posizioneCoda}}{{else}}-{{/if}}</td>
+          <td>{{formattaData dataCreazione}}</td>
+          <td>{{formattaData dataSoddisfazione}}</td>
+          <td>{{formattaData dataAnnullamento}}</td>
+          <td><span class="stato stato-{{stato}}">{{stato}}</span></td>
+          <td>
+            {{#if (eq stato "in_attesa")}}
+              <form method="post" action="/prenotazioni/{{id}}/annulla" class="inline-form no-margin js-confirm" data-confirm="Vuoi annullare questa prenotazione?">
+                <button class="button" type="submit">Annulla</button>
+              </form>
+            {{/if}}
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Non hai ancora prenotazioni.</p>
+{{/if}}

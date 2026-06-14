@@ -1,0 +1,30 @@
+<!-- Layout principale dell'applicazione, divisione sidebar, intestazione
+     e area principale al centro -->
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+
+      <!-- Inserisco la sidebar -->
+      {{> sidebar}}
+      <div class="main-area">
+        <header class="topbar">
+          <h1>Gestione Biblioteca / Prestiti</h1>
+        </header>
+        <main>
+
+          <!-- Sezione per i messaggi flash -->
+          {{> messaggi}}
+          {{{body}}}
+        </main>
+      </div>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

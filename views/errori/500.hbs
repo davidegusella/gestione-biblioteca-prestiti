@@ -1,0 +1,10 @@
+<!-- Pagina usata quando c'è un errore interno del server
+     es: una query SQLite fallisce dentro una repository -->
+<section class="error-page">
+  <h1>Errore interno</h1>
+  <p>Si e verificato un errore durante la gestione della richiesta.</p>
+  {{#if dettagli}}
+    <pre class="error-details">{{dettagli}}</pre>
+  {{/if}}
+  <a class="button" href="/libri">Torna al catalogo</a>
+</section>

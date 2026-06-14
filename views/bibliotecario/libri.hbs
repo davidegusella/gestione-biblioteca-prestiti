@@ -1,0 +1,47 @@
+<!-- Pagina per visualizzare la tabella dei libri della biblioteca
+     in cui si può aggiungere un nuovo libro, modificarlo, gestire le copie
+     e rimuovere un libro dal catalogo -->
+<h1>Gestione libri</h1>
+
+<div class="actions">
+  <a class="button" href="/bibliotecario/libri/nuovo">Aggiungi libro</a>
+</div>
+
+{{#if libri}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Titolo</th>
+        <th>Autore</th>
+        <th>Genere</th>
+        <th>Anno</th>
+        <th>Copie</th>
+        <th>Disponibili</th>
+        <th>Azioni</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each libri}}
+        <tr>
+          <td>{{titolo}}</td>
+          <td>{{autore}}</td>
+          <td>{{genere}}</td>
+          <td>{{annoPubblicazione}}</td>
+          <td>{{copieTotali}}</td>
+          <td>{{copieDisponibili}}</td>
+          <td>
+            <a href="/bibliotecario/libri/{{id}}/modifica">Modifica</a>
+            &nbsp;
+            <a href="/bibliotecario/libri/{{id}}/copie">Copie</a>
+            &nbsp;
+            <form method="post" action="/bibliotecario/libri/{{id}}/elimina" class="inline-form no-margin js-confirm" data-confirm="Vuoi rimuovere questo libro dal catalogo?">
+              <button class="link-button danger" type="submit">Rimuovi</button>
+            </form>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Nessun libro presente.</p>
+{{/if}}

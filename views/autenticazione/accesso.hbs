@@ -1,0 +1,23 @@
+<div class="form-page">
+  <h1>Accesso</h1>
+
+  {{#if errore}}
+    <div class="alert error">{{errore}}</div>
+  {{/if}}
+
+  <form class="card form" method="post" action="/accesso">
+    <label>
+      Email
+      <input type="email" name="email" value="{{form.email}}" required />
+    </label>
+
+    <label>
+      Password
+      <input type="password" name="password" required />
+    </label>
+
+    <button class="button" type="submit">Accedi</button>
+  </form>
+
+  <p>Non hai un account? <a href="/registrazione">Registrati</a>.</p>
+</div>

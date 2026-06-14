@@ -1,0 +1,75 @@
+<!-- Pagina di visualizzazione dettaglio del libro selezionato -->
+<article class="card" data-libro-id="{{libro.id}}">
+  <h1>{{libro.titolo}}</h1>
+  <p class="info-secondarie">{{libro.autore}} — {{libro.genere}} — {{libro.annoPubblicazione}}</p>
+  <p>{{libro.descrizione}}</p>
+
+  <p>
+    Copie totali: <strong>{{libro.copieTotali}}</strong><br />
+    Copie disponibili: <strong id="copie-disponibili">{{libro.copieDisponibili}}</strong>
+  </p>
+
+  {{#if utenteCorrente}}
+    {{#unless (eq utenteCorrente.ruolo "bibliotecario")}}
+
+      <!-- In base alle copie decido cosa mostrare all'utente
+      - nessuna copia, nel catalogo non mostro nulla
+      - 0 copie disponibili, prenotazione in coda
+      - altrimenti, richiesta di prestito -->
+      {{#if (eq libro.copieTotali 0)}}
+        <p class="info-secondarie">Nessuna copia a catalogo: prenotazione non disponibile.</p>
+      {{else}}
+        {{#if (eq libro.copieDisponibili 0)}}
+          <form method="post" action="/libri/{{libro.id}}/prenota">
+            <button class="button" type="submit">Prenotati in coda</button>
+          </form>
+        {{else}}
+          <form method="post" action="/libri/{{libro.id}}/prestito">
+            <button class="button" type="submit">Richiedi prestito</button>
+          </form>
+        {{/if}}
+      {{/if}}
+
+    <!-- Se l'utente non è autenticato mostro la sezione per accedere -->
+    {{/unless}}
+  {{else}}
+    <p><a href="/accesso">Accedi</a> per richiedere un prestito o prenotarti.</p>
+  {{/if}}
+</article>
+
+<!-- Se l'utente corrente è il bibliotecario (amministratore) nella pgina
+     di visualizzazione di dettaglio del libro mostro anche lo storico dei
+     prestiti di quel libro -->
+{{#if (eq utenteCorrente.ruolo "bibliotecario")}}
+<section>
+  <h2>Storico prestiti del libro</h2>
+  {{#if storico}}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Utente</th>
+          <th>Copia</th>
+          <th>Inizio</th>
+          <th>Scadenza</th>
+          <th>Restituzione</th>
+          <th>Stato</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each storico}}
+          <tr>
+            <td>{{nomeUtente}}</td>
+            <td>{{codiceInventario}}</td>
+            <td>{{formattaData dataInizio}}</td>
+            <td>{{formattaData dataScadenza}}</td>
+            <td>{{formattaData dataRestituzione}}</td>
+            <td><span class="stato stato-{{stato}}">{{stato}}</span></td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  {{else}}
+    <p>Nessun prestito registrato per questo libro.</p>
+  {{/if}}
+</section>
+{{/if}}

@@ -1,0 +1,39 @@
+<!-- Pagina di disegno per la sidebar.
+     <aside> indica una sezione di pagina con contenuti correlati ma
+     indipendenti rispetto al principale -->
+<aside class="sidebar">
+  {{#if utenteCorrente}}
+    <div class="sidebar-user">
+      <span class="sidebar-user">Utente: {{utenteCorrente.nome}}</span>
+      <span class="sidebar-user">Ruolo: {{utenteCorrente.ruolo}}</span>
+    </div>
+  {{/if}}
+  <span class="nome-gestionale">Biblioteca</span>
+
+  <!-- Menù di navigazione costruito in base allo stato, ospite, utente o bibliotecario
+        vedono link diversi. Così riuso una sola sidebar per tutti i ruoli -->
+  <nav>
+    <a href="/libri">Catalogo</a>
+    {{#if utenteCorrente}}
+      {{#if (eq utenteCorrente.ruolo "bibliotecario")}}
+        <a href="/bibliotecario/libri">Gestisci libri</a>
+        <a href="/bibliotecario/prestiti">Tutti i prestiti</a>
+        <a href="/bibliotecario/prenotazioni">Tutte le prenotazioni</a>
+        <a href="/bibliotecario">Dashboard</a>
+      {{else}}
+        <a href="/utente/prestiti">I miei prestiti</a>
+        <a href="/utente/prenotazioni">Le mie prenotazioni</a>
+      {{/if}}
+    {{else}}
+      <a href="/accesso">Accesso</a>
+      <a href="/registrazione">Registrazione</a>
+    {{/if}}
+  </nav>
+  {{#if utenteCorrente}}
+    <div class="sidebar-logout">
+      <form method="post" action="/uscita">
+        <button class="link-button danger" type="submit">Esci</button>
+      </form>
+    </div>
+  {{/if}}
+</aside>

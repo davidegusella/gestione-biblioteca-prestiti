@@ -1,0 +1,34 @@
+<div class="form-page">
+  <h1>Registrazione</h1>
+
+  <!-- controllo se ci sono errori,
+       se ci sono li scorro uno alla volta -->
+  {{#if errori}}
+    <div class="alert error">
+      <ul>
+        {{#each errori}}
+          <li>{{this}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  {{/if}}
+
+  <form class="card form" method="post" action="/registrazione">
+    <label>
+      Nome
+      <input type="text" name="nome" value="{{form.nome}}" required />
+    </label>
+
+    <label>
+      Email
+      <input type="email" name="email" value="{{form.email}}" required />
+    </label>
+
+    <label>
+      Password
+      <input type="password" name="password" minlength="8" required />
+    </label>
+
+    <button class="button" type="submit">Registrati</button>
+  </form>
+</div>

@@ -1,0 +1,40 @@
+<!-- Pagina di dashboard -->
+<h1>Dashboard bibliotecario</h1>
+
+<ul>
+  <li><strong>{{totaleLibri}}</strong> libri visibili nel catalogo</li>
+  <li><strong>{{totalePrestiti}}</strong> prestiti registrati</li>
+  <li><strong>{{totalePrenotazioni}}</strong> prenotazioni registrate</li>
+</ul>
+
+<h2>Libri più richiesti</h2>
+
+<!-- Scorro tutti e i 5 top libri più richiesti -->
+{{#if libriPiuRichiesti}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Posizione</th>
+        <th>Titolo</th>
+        <th>Autore</th>
+        <th>Num. prestiti</th>
+        <th>Num. prenotazioni</th>
+        <th>Richieste totali (num. prestiti + num. prenotazioni)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each libriPiuRichiesti}}
+        <tr>
+          <td>{{posizione}}</td>
+          <td>{{titolo}}</td>
+          <td>{{autore}}</td>
+          <td>{{numero_prestiti}}</td>
+          <td>{{numero_prenotazioni}}</td>
+          <td>{{richieste_totali}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Nessuna richiesta registrata.</p>
+{{/if}}

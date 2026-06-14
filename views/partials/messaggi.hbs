@@ -1,0 +1,8 @@
+<!-- Pagina di visualizzazione di messaggi flash
+     es: dati registrati correttamente (in verde)
+     oppure avvisi di errori (in rosso) -->
+{{#if flash}}
+  <div class="alert {{flash.tipo}}">
+    {{flash.messaggio}}
+  </div>
+{{/if}}

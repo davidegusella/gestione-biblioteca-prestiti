@@ -1,0 +1,61 @@
+<!-- Pagina per aggiungere / modificare libri -->
+<div class="form-page">
+<h1>{{title}}</h1>
+
+{{#if errori}}
+  <div class="alert error">
+    <ul>
+      {{#each errori}}
+        <li>{{this}}</li>
+      {{/each}}
+    </ul>
+  </div>
+{{/if}}
+
+<form class="card form wide" method="post" action="{{azione}}">
+  <label>
+    Titolo
+    <input type="text" name="titolo" value="{{libro.titolo}}" required />
+  </label>
+
+  <label>
+    Autore
+    <input type="text" name="autore" value="{{libro.autore}}" required />
+  </label>
+
+  <label>
+    Genere
+    <select name="genere" required>
+      <option value="">Seleziona un genere</option>
+      {{#each generi}}
+        <option value="{{genere}}" {{#if (eq ../libro.genere genere)}}selected{{/if}}>{{genere}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  <label>
+    Anno pubblicazione
+    <input type="number" name="annoPubblicazione" min="1000" value="{{libro.annoPubblicazione}}" required />
+  </label>
+
+  <label>
+    Descrizione
+    <textarea name="descrizione" rows="5">{{libro.descrizione}}</textarea>
+  </label>
+
+  <!-- Se non siamo in modalità modifica e quindi siamo in modalità inserimento nuovo libro,
+       mostro il campo "numero copie iniziali" nel campo in cui si devono inserire le copie
+       del nuovo libro -->
+  {{#unless modifica}}
+    <label>
+      Numero copie iniziali
+      <input type="number" name="numeroCopie" value="{{libro.numeroCopie}}" min="1" required />
+    </label>
+  {{/unless}}
+
+  <div class="actions">
+    <button class="button" type="submit">Salva</button>
+    <a class="button secondary" href="/bibliotecario/libri">Annulla</a>
+  </div>
+</form>
+</div>

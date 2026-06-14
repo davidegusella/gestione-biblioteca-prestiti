@@ -1,0 +1,31 @@
+<!-- Pagina per visualizzare tutte le prenotazioni di tutti i libri -->
+<h1>Tutte le prenotazioni</h1>
+
+{{#if prenotazioni}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Utente</th>
+        <th>Libro</th>
+        <th>Data Prenotazione</th>
+        <th>Data Prestito</th>
+        <th>Data Annullamento Prenotazione</th>
+        <th>Stato</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each prenotazioni}}
+        <tr>
+          <td>{{nomeUtente}}<br /><span class="info-secondarie">{{emailUtente}}</span></td>
+          <td>{{titolo}}<br /><span class="info-secondarie">{{autore}}</span></td>
+          <td>{{formattaData dataCreazione}}</td>
+          <td>{{formattaData dataSoddisfazione}}</td>
+          <td>{{formattaData dataAnnullamento}}</td>
+          <td><span class="stato stato-{{stato}}">{{stato}}</span></td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Nessuna prenotazione presente.</p>
+{{/if}}
